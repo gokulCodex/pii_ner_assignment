@@ -12,19 +12,19 @@ pip install -r requirements.txt
 
 ```bash
 python src/train.py \
-  --model_name distilbert-base-uncased \
+  --model_name prajjwal1/bert-tiny \
   --train data/train.jsonl \
   --dev data/dev.jsonl \
-  --out_dir out
+  --out_dir out_bert_tiny
 ```
 
 ## Predict
 
 ```bash
 python src/predict.py \
-  --model_dir out \
+  --model_dir out_bert_tiny \
   --input data/dev.jsonl \
-  --output out/dev_pred.json
+  --output out_bert_tiny/dev_pred.json
 ```
 
 ## Evaluate
@@ -32,16 +32,14 @@ python src/predict.py \
 ```bash
 python src/eval_span_f1.py \
   --gold data/dev.jsonl \
-  --pred out/dev_pred.json
+  --pred out_bert_tiny/dev_pred.json
 ```
 
 ## Measure latency
 
 ```bash
 python src/measure_latency.py \
-  --model_dir out \
+  --model_dir out_bert_tiny \
   --input data/dev.jsonl \
   --runs 50
 ```
-
-Your task in the assignment is to modify the model and training code to improve entity and PII detection quality while keeping **p95 latency below ~20 ms** per utterance (batch size 1, on a reasonably modern CPU).
